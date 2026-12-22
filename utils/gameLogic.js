@@ -1,16 +1,8 @@
-export function gameLogic(computerMove, playerMove) {
-  const moves = [
-    "rock",
-    "paper",
-    "scissors",
-  ]; /* "rock", "spock", "paper", "lizard", "scissors" */
-  const randomNumber = Math.floor(Math.random() * moves.length);
-  const systemMove = randomNumber;
-
-  console.log(`Player: ${moves[playerMove]}, System: ${moves[systemMove]}`);
+export function gameLogic(computerMove, playerMove, moves) {
+  console.log(`Player: ${moves[playerMove]}, System: ${moves[computerMove]}`);
 
   const middle = (moves.length - 1) / 2;
-  const d = (playerMove - systemMove + moves.length) % moves.length;
+  const d = (playerMove - computerMove + moves.length) % moves.length;
 
   if (d === 0) {
     return "It's a tie!";
