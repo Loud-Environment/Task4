@@ -1,10 +1,17 @@
+export function generateKey() {
+  const byteArr = new Uint8Array(32);
+  const randomBytes = crypto.getRandomValues(byteArr);
+  const key = convertToHexString(randomBytes);
+  return key;
+}
+
 function convertToHexString(buffer) {
   return Array.from(new Uint8Array(buffer))
     .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("");
 }
 
-export async function getHMAC(key, message) {
+export async function getHMAC(message, key) {
   const encoder = new TextEncoder();
   const encodedKey = encoder.encode(key);
   const encodedMessage = encoder.encode(message);

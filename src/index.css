@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  /* Base palette */
+  --color-stanley-light: #e0e3e3;
+  --color-stanley-silver: #a3abb2;
+  --color-stanley-gold: #cfc818;
+  --color-stanley-slate: #656c6f;
+  --color-stanley-charcoal: #3a44e;
+
+  /* Semantic colors */
+  --color-background: var(--color-stanley-charcoal);
+  --color-surface: var(--color-stanley-slate);
+  --color-foreground: var(--color-stanley-light);
+  --color-muted: var(--color-stanley-silver);
+  --color-accent: var(--color-stanley-olive);
+  --color-border: var(--color-stanley-slate);
+}
