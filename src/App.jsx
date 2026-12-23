@@ -1,16 +1,9 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { gameLogic } from "../utils/gameLogic";
+import { getHMAC } from "../utils/getHMAC";
 
-const moves = [
-  "rock",
-  "paper",
-  "scissors",
-]; /* "rock", "spock", "paper", "lizard", "scissors" */
-
-const options = moves.map((move, index) => ({
-  value: index,
-  label: move[0].toUpperCase() + move.slice(1),
-}));
+const moves = ["rock", "paper", "scissors"];
+const arr = new Uint32Array(32);
 
 export default function App() {
   const [systemMove, setSystemMove] = React.useState(
@@ -18,21 +11,32 @@ export default function App() {
   );
   const [result, setResult] = React.useState("");
 
+  useEffect(() => {
+    async function test() {
+      const HMAC = await getHMAC(
+        "The quick brown fox jumps over the lazy dog",
+        "rock",
+      );
+      console.log(HMAC);
+    }
+    test();
+  }, []);
+
   return (
     <main>
       <h1>Welcome to the game</h1>
       <h2>Please choose your move</h2>
-      {options.map((option) => {
+      {moves.map((move, index) => {
         return (
           <button
-            key={option.value}
+            key={index}
             onClick={() => {
-              setResult(gameLogic(systemMove, option.value, moves));
+              setResult(gameLogic(systemMove, index, moves));
               setSystemMove(Math.floor(Math.random() * moves.length));
             }}
             disabled={result}
           >
-            {option.label}
+            {move}
           </button>
         );
       })}

@@ -5,10 +5,10 @@ export function gameLogic(computerMove, playerMove, moves) {
   const d = (playerMove - computerMove + moves.length) % moves.length;
 
   if (d === 0) {
-    return "It's a tie!";
+    return "draw";
   } else if (d <= middle) {
-    return "Player wins!";
+    return "win";
   } else {
-    return "Computer wins!";
+    return "lose";
   }
 }
