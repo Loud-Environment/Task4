@@ -1,12 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 
 @import "tailwindcss";
+
 @theme {
   --font-roboto: "Roboto", sans-serif;
   --font-antonio: "Antonio", sans-serif;
-}
 
-@theme {
   /* Base palette */
   --color-stanley-light: #e0e3e3;
   --color-stanley-silver: #d8d8d7;
