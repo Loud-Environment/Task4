@@ -1,12 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
 @import "tailwindcss";
+@theme {
+  --font-roboto: "Roboto", sans-serif;
+  --font-antonio: "Antonio", sans-serif;
+}
 
 @theme {
   /* Base palette */
   --color-stanley-light: #e0e3e3;
-  --color-stanley-silver: #a3abb2;
+  --color-stanley-silver: #d8d8d7;
+  --color-stanley-dark-silver: #a3abb2;
   --color-stanley-gold: #cfc818;
   --color-stanley-slate: #656c6f;
-  --color-stanley-charcoal: #3a44e;
+  --color-stanley-charcoal: #3c3e43;
 
   /* Semantic colors */
   --color-background: var(--color-stanley-charcoal);
