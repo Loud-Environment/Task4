@@ -20,87 +20,113 @@ export default function App() {
   }
 
   const [roundState, setRoundState] = React.useState({});
-  // const [systemMove, setSystemMove] = React.useState(
-  //   Math.floor(Math.random() * moves.length),
-  // );
-  // const [key, setKey] = React.useState(generateKey);
   const [result, setResult] = React.useState({});
 
   useEffect(() => {
     async function test() {
       startGame();
-      // const HMAC = await getHMAC(moves[systemMove], key);
     }
     test();
   }, []);
 
   return (
-    <main className="p-5 text-stanley-charcoal w-full h-full bg-stanley-light w-screen min-h-dvh font-roboto text-center flex flex-col">
-      <section className="w-full h-full flex flex-col flex-1">
-        <div>
-          <h1 className="font-antonio uppercase tracking-wide text-4xl font-bold mbe-5">
-            Welcome to the game
-          </h1>
-          <h2 className="text-2xl font-black mbe-10">
-            Please choose your move
-          </h2>
-        </div>
-        <div className="inline-grid justify-center gap-4">
-          {moves.map((move, index) => {
-            return (
-              <button
-                className="bg-stanley-silver w-50 h-25 text-xl uppercase font-bold rounded-sm hover:border-3 hover:border-stanley-gold active:border-3 active:border-stanley-gold"
-                key={index}
-                onClick={() => {
-                  setResult({
-                    ...roundState,
-                    result: gameLogic(roundState.systemMove, index, moves),
-                  });
-                  setRoundState({});
-                }}
-                disabled={result.result}
-              >
-                {move}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-      {result.result ? (
-        <div className="mbs-5">
-          <h3 className="text-2xl uppercase">{`Your result: ${result.result}`}</h3>
-          <h4 className="mbs-2">{`Computer Move: ${result.systemMoveText}`}</h4>
-          <button
-            className="min-h-15 min-w-60 bg-stanley-gold font-bold uppercase mbs-3"
-            onClick={() => {
-              startGame();
-              setResult({});
-            }}
-          >
-            Play again
-          </button>
-
-          <div className="mbs-10 border-3 border-stanley-gold rounded-md">
-            <h5>Having trust issues?</h5>
-            <p>
-              To check the result, you can, for example, use a web
-              HMAC-generator, such as{" "}
-              <a href="https://www.freeformatter.com/hmac-generator.html">
-                freeformatter.com
-              </a>
-              . Select text as UTF-8, digest algroritm as SHA-256 and output HEX
-              (lowercase).
-            </p>
-
-            <p className="wrap-anywhere">{`Computer Move HMAC: ${result.HMAC}`}</p>
-            <p className="p-3 wrap-anywhere">{`Computer Move key: ${result.key}`}</p>
+    <main
+      className="p-5 text-stanley-charcoal bg-stanley-light min-h-dvh font-roboto text-center flex flex-col
+"
+    >
+      <div className="max-w-200 mx-auto">
+        <section className="w-full h-full flex flex-col">
+          <div>
+            <h1 className="font-antonio uppercase tracking-wide text-4xl font-bold mbe-5">
+              Welcome to the game
+            </h1>
+            <h2 className="text-2xl font-black mbe-10">
+              Please choose your move
+            </h2>
           </div>
-        </div>
-      ) : (
-        <p className="p-3 wrap-anywhere mbs-10">
-          Computer Move HMAC: {roundState.HMAC}
-        </p>
-      )}
+          <div className="inline-grid justify-center gap-4">
+            {moves.map((move, index) => {
+              return (
+                <button
+                  className="bg-stanley-silver w-50 h-25 text-xl uppercase font-bold rounded-sm enabled:hover:border-3 enabled:hover:border-stanley-gold enabled:active:border-3 enabled:active:border-stanley-gold disabled:opacity-50"
+                  key={index}
+                  onClick={() => {
+                    setResult({
+                      ...roundState,
+                      result: gameLogic(roundState.systemMove, index, moves),
+                    });
+                    setRoundState({});
+                  }}
+                  disabled={result.result && result.HMAC}
+                >
+                  {move}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+        {result.result ? (
+          <div className="mbs-5">
+            <h3
+              className={`mbs-10 px-10 py-3 rounded-md text-2xl uppercase justify-self-center ${
+                result.result === "draw"
+                  ? "bg-neutral-300 text-neutral-900"
+                  : result.result === "win"
+                    ? "bg-green-300 text-green-900"
+                    : "bg-red-400 text-red-900"
+              }`}
+            >
+              {result.result === "draw"
+                ? "It's a tie!"
+                : result.result === "win"
+                  ? "You won!"
+                  : "You lost!"}
+            </h3>
+            <h4 className="mbs-2 text-lg">{`Computer Move: ${result.systemMoveText}`}</h4>
+            <button
+              className="min-h-15 min-w-60 bg-stanley-gold font-bold uppercase mbs-5 text-xl rounded-md hover:border-3 hover:border-color-stanley-slate active:border-3 active:border-color-stanley-slate"
+              onClick={() => {
+                startGame();
+                setResult({});
+              }}
+            >
+              Play again
+            </button>
+
+            <div className="mbs-10 border-3 p-5 border-stanley-gold rounded-md text-start">
+              <h5 className="text-center text-lg">Having trust issues?</h5>
+              <p className="mbs-5">
+                To verify the result, copy the capitalized move shown above the
+                button and paste it along with the key.
+              </p>
+              <p className="mbs-5">
+                For example, you can use an online HMAC generator like {` `}
+                <a
+                  className="underline text-bold underline-offset-4"
+                  href="https://www.freeformatter.com/hmac-generator.html"
+                >
+                  freeformatter.com
+                </a>
+                . Set the input to UTF-8, the digest algorithm to SHA-256, and
+                the output format to lowercase HEX.
+              </p>
+              <p className="mbs-5 wrap-anywhere">
+                Computer Move HMAC:{` `}
+                <span className="font-mono">{result.HMAC}</span>
+              </p>
+              <p className="mbs-5 wrap-anywhere">
+                Computer Move key:{` `}
+                <span className="font-mono">{result.key}</span>
+              </p>
+            </div>
+          </div>
+        ) : (
+          <p className="wrap-anywhere mbs-10">
+            Computer Move HMAC:{" "}
+            <span className="font-mono">{roundState.HMAC}</span>
+          </p>
+        )}
+      </div>
     </main>
   );
 }
