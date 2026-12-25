@@ -1,10 +1,10 @@
-export function gameLogic(computerMove, playerMove, moves) {
-  const middle = (moves.length - 1) / 2;
-  const d = (playerMove - computerMove + moves.length) % moves.length;
+export function gameLogic(computerMove, playerMove, length) {
+  const half = (length - 1) / 2;
+  const step = (playerMove - computerMove + length) % length;
 
-  if (d === 0) {
+  if (step === 0) {
     return "draw";
-  } else if (d <= middle) {
+  } else if (step <= half) {
     return "win";
   } else {
     return "lose";

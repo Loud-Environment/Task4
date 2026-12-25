@@ -6,14 +6,13 @@ import {
   FaRegQuestionCircle,
 } from "react-icons/fa";
 import { gameLogic } from "../utils/gameLogic";
-import { startGame } from "../utils/startGame";
-
-const moves = ["rock", "paper", "scissors"];
+import { createRound } from "../utils/createRound";
+import { createDefaultMoves } from "../utils/createDefaultMoves";
 
 const moveIcons = {
-  rock: FaRegHandRock,
-  paper: FaRegHandPaper,
-  scissors: FaRegHandScissors,
+  Rock: FaRegHandRock,
+  Paper: FaRegHandPaper,
+  Scissors: FaRegHandScissors,
 };
 const resultView = {
   win: { text: "You won!", classes: "bg-green-300 text-green-900" },
@@ -23,11 +22,12 @@ const resultView = {
 
 export default function App() {
   const [roundState, setRoundState] = React.useState({});
+  const [moves, setMoves] = React.useState(createDefaultMoves);
   const view = resultView[roundState.result];
 
   useEffect(() => {
     async function start() {
-      startGame(setRoundState, moves);
+      createRound(setRoundState, moves);
     }
     start();
   }, []);
@@ -47,21 +47,25 @@ export default function App() {
           </div>
           <div className="inline-grid justify-center gap-4">
             {moves.map((move, index) => {
-              const Icon = moveIcons[move] ?? FaRegQuestionCircle;
+              const Icon = moveIcons[move.name] ?? FaRegQuestionCircle;
               return (
                 <button
                   className="flex flex-col justify-center items-center gap-3 bg-stanley-silver w-50 h-25 text-xl uppercase font-bold rounded-sm enabled:hover:border-3 enabled:hover:border-stanley-gold enabled:active:border-3 enabled:active:border-stanley-gold disabled:opacity-50 enabled:cursor-pointer"
-                  key={index}
+                  key={move.id}
                   onClick={() => {
                     setRoundState((prev) => ({
                       ...prev,
-                      result: gameLogic(roundState.systemMove, index, moves),
+                      result: gameLogic(
+                        roundState.systemMove,
+                        index,
+                        moves.length,
+                      ),
                     }));
                   }}
                   disabled={roundState.result && roundState.HMAC}
                 >
                   {<Icon className="text-4xl" />}
-                  {move}
+                  {move.name}
                 </button>
               );
             })}
@@ -78,7 +82,7 @@ export default function App() {
             <button
               className="min-h-15 min-w-60 bg-stanley-gold font-bold uppercase mbs-5 text-xl rounded-md hover:border-3 hover:border-stanley-slate active:border-3 active:border-stanley-slate cursor-pointer"
               onClick={() => {
-                startGame(setRoundState, moves);
+                createRound(setRoundState, moves);
               }}
             >
               Play again
