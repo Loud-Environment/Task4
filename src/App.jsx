@@ -3,15 +3,27 @@ import {
   FaRegHandRock,
   FaRegHandScissors,
   FaRegHandPaper,
+  FaRegQuestionCircle,
 } from "react-icons/fa";
 import { gameLogic } from "../utils/gameLogic";
 import { startGame } from "../utils/startGame";
 
 const moves = ["rock", "paper", "scissors"];
 
+const moveIcons = {
+  rock: FaRegHandRock,
+  paper: FaRegHandPaper,
+  scissors: FaRegHandScissors,
+};
+const resultView = {
+  win: { text: "You won!", classes: "bg-green-300 text-green-900" },
+  lose: { text: "You lost!", classes: "bg-red-300 text-red-900" },
+  draw: { text: "It's a tie!", classes: "bg-neutral-300 text-neutral-900" },
+};
+
 export default function App() {
   const [roundState, setRoundState] = React.useState({});
-  const [result, setResult] = React.useState({});
+  const view = resultView[roundState.result];
 
   useEffect(() => {
     async function start() {
@@ -35,55 +47,38 @@ export default function App() {
           </div>
           <div className="inline-grid justify-center gap-4">
             {moves.map((move, index) => {
+              const Icon = moveIcons[move] ?? FaRegQuestionCircle;
               return (
                 <button
                   className="flex flex-col justify-center items-center gap-3 bg-stanley-silver w-50 h-25 text-xl uppercase font-bold rounded-sm enabled:hover:border-3 enabled:hover:border-stanley-gold enabled:active:border-3 enabled:active:border-stanley-gold disabled:opacity-50 enabled:cursor-pointer"
                   key={index}
                   onClick={() => {
-                    setResult({
-                      ...roundState,
+                    setRoundState((prev) => ({
+                      ...prev,
                       result: gameLogic(roundState.systemMove, index, moves),
-                    });
-                    setRoundState({});
+                    }));
                   }}
-                  disabled={result.result && result.HMAC}
+                  disabled={roundState.result && roundState.HMAC}
                 >
-                  {move === "rock" ? (
-                    <FaRegHandRock className="text-4xl" />
-                  ) : move === "scissors" ? (
-                    <FaRegHandScissors className="text-4xl" />
-                  ) : move === "paper" ? (
-                    <FaRegHandPaper className="text-4xl" />
-                  ) : null}
+                  {<Icon className="text-4xl" />}
                   {move}
                 </button>
               );
             })}
           </div>
         </section>
-        {result.result ? (
+        {roundState.result ? (
           <div className="mbs-5">
             <h3
-              className={`mbs-10 px-10 py-3 rounded-md text-2xl uppercase justify-self-center ${
-                result.result === "draw"
-                  ? "bg-neutral-300 text-neutral-900"
-                  : result.result === "win"
-                    ? "bg-green-300 text-green-900"
-                    : "bg-red-300 text-red-900"
-              }`}
+              className={`mbs-10 px-10 py-3 rounded-md text-2xl uppercase justify-self-center ${view.classes}`}
             >
-              {result.result === "draw"
-                ? "It's a tie!"
-                : result.result === "win"
-                  ? "You won!"
-                  : "You lost!"}
+              {view.text}
             </h3>
-            <h4 className="mbs-2 text-lg">{`Computer Move: ${result.systemMoveText}`}</h4>
+            <h4 className="mbs-2 text-lg">{`Computer Move: ${roundState.systemMoveText}`}</h4>
             <button
               className="min-h-15 min-w-60 bg-stanley-gold font-bold uppercase mbs-5 text-xl rounded-md hover:border-3 hover:border-stanley-slate active:border-3 active:border-stanley-slate cursor-pointer"
               onClick={() => {
                 startGame(setRoundState, moves);
-                setResult({});
               }}
             >
               Play again
@@ -109,11 +104,11 @@ export default function App() {
               </p>
               <p className="mbs-5 wrap-anywhere">
                 Computer Move HMAC:{` `}
-                <span className="font-mono">{result.HMAC}</span>
+                <span className="font-mono">{roundState.HMAC}</span>
               </p>
               <p className="mbs-5 wrap-anywhere">
                 Computer Move key:{` `}
-                <span className="font-mono">{result.key}</span>
+                <span className="font-mono">{roundState.key}</span>
               </p>
             </div>
           </div>
