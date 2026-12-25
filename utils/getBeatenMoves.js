@@ -1,4 +1,4 @@
-export function whichMovesBeatsThis(interestedMove, length) {
+export function getBeatenMoves(interestedMove, length) {
   const beaten = [];
   const half = (length - 1) / 2;
 

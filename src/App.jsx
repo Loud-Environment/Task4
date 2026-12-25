@@ -27,10 +27,10 @@ export default function App() {
 
   useEffect(() => {
     async function start() {
-      createRound(setRoundState, moves);
+      setRoundState(await createRound(moves));
     }
     start();
-  }, []);
+  }, [moves]);
 
   return (
     <main
@@ -62,7 +62,7 @@ export default function App() {
                       ),
                     }));
                   }}
-                  disabled={roundState.result && roundState.HMAC}
+                  disabled={!roundState.HMAC ?? roundState.result}
                 >
                   {<Icon className="text-4xl" />}
                   {move.name}
@@ -81,8 +81,8 @@ export default function App() {
             <h4 className="mbs-2 text-lg">{`Computer Move: ${roundState.systemMoveText}`}</h4>
             <button
               className="min-h-15 min-w-60 bg-stanley-gold font-bold uppercase mbs-5 text-xl rounded-md hover:border-3 hover:border-stanley-slate active:border-3 active:border-stanley-slate cursor-pointer"
-              onClick={() => {
-                createRound(setRoundState, moves);
+              onClick={async () => {
+                setRoundState(await createRound(moves));
               }}
             >
               Play again
@@ -91,8 +91,9 @@ export default function App() {
             <div className="mbs-10 border-3 p-5 border-stanley-gold rounded-md text-start">
               <h5 className="text-center text-lg">Having trust issues?</h5>
               <p className="mbs-5">
-                To verify the result, copy the capitalized move shown above the
-                button and paste it along with the key into an online HMAC
+                To check if the soulless machine didn't adapt their move
+                depending on your choice, copy the capitalized move shown above
+                the button and paste it along with the key into an online HMAC
                 generator.
               </p>
               <p className="mbs-5">
