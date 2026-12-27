@@ -4,6 +4,14 @@ import { validateMoves } from "../../utils/validateMoves.js";
 import { generateName } from "../../utils/generateRandomName.js";
 
 export default function Settings({ setIsSettingsOpen, moves, setMoves }) {
+  function handleNameChange(name, ID) {
+    setMoves((prevMoves) =>
+      prevMoves.map((move) => {
+        return move.id === ID ? { ...move, name: name } : move;
+      }),
+    );
+  }
+
   return (
     <div className="text-stanley-charcoal bg-stanley-light font-roboto w-full">
       <div className="p-5 text-stanley-charcoal bg-stanley-light font-roboto flex w-full justify-between">
@@ -30,7 +38,13 @@ export default function Settings({ setIsSettingsOpen, moves, setMoves }) {
                 className="flex flex-col justify-center items-center gap-3 bg-stanley-silver w-50 h-25 text-xl uppercase font-bold rounded-sm enabled:hover:border-3 enabled:hover:border-stanley-gold enabled:active:border-3 enabled:active:border-stanley-gold disabled:opacity-50 enabled:cursor-pointer"
                 key={move.id}
               >
-                {move.name}
+                <input
+                  type="text"
+                  value={move.name}
+                  onChange={(e) => handleNameChange(e.target.value, move.id)}
+                  maxLength={18}
+                  className="w-full text-center bg-transparent outline-none"
+                />
               </div>
             );
           })}

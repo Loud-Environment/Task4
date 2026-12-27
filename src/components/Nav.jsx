@@ -10,9 +10,11 @@ export default function Nav({ setIsSettingsOpen }) {
         onClick={() => {
           setIsSettingsOpen((prev) => (prev = !prev));
         }}
-        className="font-semibold uppercase flex gap-2 justify-center items-center border-3 border-stanley-light rounded-sm enabled:hover:border-3 enabled:hover:border-stanley-gold enabled:active:border-3 enabled:active:border-stanley-gold disabled:opacity-50 enabled:cursor-pointer"
+        className="group font-semibold uppercase  border-3 border-stanley-light rounded-sm disabled:opacity-50 enabled:cursor-pointer"
       >
-        Settings <IoSettings className="" />
+        <span className="flex gap-2 justify-center items-center group-enabled:group-hover:scale-105 group-enabled:group-active:scale-95">
+          Settings <IoSettings className="" />
+        </span>
       </button>
     </nav>
   );
