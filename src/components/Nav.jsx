@@ -13,7 +13,7 @@ export default function Nav({ setIsSettingsOpen }) {
         className="group font-semibold uppercase  border-3 border-stanley-light rounded-sm disabled:opacity-50 enabled:cursor-pointer"
       >
         <span className="flex gap-2 justify-center items-center group-enabled:group-hover:scale-105 group-enabled:group-active:scale-95">
-          Settings <IoSettings className="" />
+          Settings <IoSettings />
         </span>
       </button>
     </nav>
