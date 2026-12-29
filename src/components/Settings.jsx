@@ -14,7 +14,7 @@ export default function Settings({ setIsSettingsOpen, moves, setMoves }) {
     );
   }
 
-  const [error, setError] = React.useState("");
+  const error = validateMoves(moves);
 
   return (
     <div className="text-stanley-charcoal bg-stanley-light font-roboto w-full">
@@ -27,9 +27,7 @@ export default function Settings({ setIsSettingsOpen, moves, setMoves }) {
           onClick={() => {
             const checkedMoves = validateMoves(moves);
             console.log(checkedMoves);
-            if (checkedMoves) {
-              setError(checkedMoves);
-            } else {
+            if (!error) {
               setMoves((prevMoves) =>
                 prevMoves.map((move) => {
                   return { ...move, name: move.name.trim() };
@@ -38,6 +36,7 @@ export default function Settings({ setIsSettingsOpen, moves, setMoves }) {
               setIsSettingsOpen((prev) => !prev);
             }
           }}
+          disabled={error}
         >
           <span className="flex gap-2 justify-center items-center group-enabled:group-hover:scale-105 group-enabled:group-active:scale-95">
             Close <MdOutlineClose />

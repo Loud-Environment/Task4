@@ -8,11 +8,11 @@ import {
 import { gameLogic } from "../../utils/gameLogic.js";
 import { createRound } from "../../utils/createRound.js";
 
-const moveIcons = {
-  Rock: FaRegHandRock,
-  Paper: FaRegHandPaper,
-  Scissors: FaRegHandScissors,
-};
+const moveIcons = new Map([
+  ["rock", FaRegHandRock],
+  ["paper", FaRegHandPaper],
+  ["scissors", FaRegHandScissors],
+]);
 const resultView = {
   win: { text: "You won!", classes: "bg-green-300 text-green-900" },
   lose: { text: "You lost!", classes: "bg-red-300 text-red-900" },
@@ -45,7 +45,8 @@ export default function Game({ moves }) {
             </div>
             <div className="inline-grid justify-center gap-4">
               {moves.map((move, index) => {
-                const Icon = moveIcons[move.name] ?? FaRegQuestionCircle;
+                const Icon =
+                  moveIcons.get(move.name.toLowerCase()) ?? FaRegQuestionCircle;
                 return (
                   <button
                     className="flex flex-col justify-center items-center gap-3 bg-stanley-silver w-50 h-25 text-xl uppercase font-bold rounded-sm enabled:hover:border-3 enabled:hover:border-stanley-gold enabled:active:border-3 enabled:active:border-stanley-gold disabled:opacity-50 enabled:cursor-pointer"
